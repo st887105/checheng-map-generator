@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "coordinateOrder": [
     "longitude",
     "latitude"
@@ -246,20 +246,27 @@
       "standalone": {
         "url": "strong-10013230.stl",
         "sizeMm": [
-          77.66,
+          54.72,
           80.0,
           4.0
         ],
-        "triangles": 1004,
+        "triangles": 1496,
         "holeDiameterMm": 3.6,
         "sampledTipWidthsMm": [
-          18.62,
-          21.41,
-          20.79,
-          19.32,
-          15.9,
-          14.11
-        ]
+          4.56,
+          4.78,
+          5.75,
+          4.9,
+          4.53,
+          7.22,
+          4.49,
+          4.55,
+          4.75,
+          4.99,
+          4.8
+        ],
+        "referenceOutline": "車城全圖0827.svg",
+        "referenceAdjustmentAreaPercent": 3.3
       },
       "neighbors": [
         {
@@ -948,7 +955,7 @@
     ],
     "testNozzleMm": 0.4,
     "physicalTested": false,
-    "profileVersion": "v1.3",
+    "profileVersion": "v1.4",
     "status": "拼接測試底板為單色 STL。外觀版與學校版目前提供預覽。"
   }
 }
