@@ -58,7 +58,7 @@ function start(settings) {
     standalone.hidden = !area.standalone;
     if (area.standalone) standalone.href = area.standalone.url;
     byId('standalone-size').textContent = area.standalone
-      ? '單件底板 ' + area.standalone.sizeMm.join(' × ') + ' mm · 附吊孔'
+      ? '單件地圖 ' + area.standalone.sizeMm.join(' × ') + ' mm · 附吊孔'
       : '';
   }
 
