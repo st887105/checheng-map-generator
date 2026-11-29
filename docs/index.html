@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173a3b">
+  <title>車城國小｜地圖紀念品產生器</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="header"><div class="wide"><span class="brand">車城國小</span><a href="#changes">版本記錄</a></div></header>
+  <main class="wide">
+    <h1>地圖紀念品產生器</h1>
+    <p class="subtitle">輸入名稱與姓名，即可預覽四色地圖並下載 3MF。</p>
+    <div class="workspace">
+      <section class="preview" aria-labelledby="preview-title">
+        <div class="preview-heading"><h2 id="preview-title">地圖預覽</h2><span id="preview-name"></span></div>
+        <div class="drawing"><svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="-3 -94 47 96" role="img" aria-label="四色地圖正面預覽"></svg></div>
+        <figure id="stand-preview" hidden>
+          <img alt="">
+          <figcaption>V51 海浪桌座 · 零件模型預覽</figcaption>
+        </figure>
+        <p class="footnote">三組預設共用同一地圖輪廓。</p>
+      </section>
+      <form id="builder" aria-label="產生客製地圖">
+        <fieldset><legend>地圖文字</legend>
+          <div class="presets" id="presets" aria-label="文字預設"></div>
+          <div class="pair">
+            <label for="place">名稱<input id="place" maxlength="24" value="車城" required></label>
+            <label for="person">姓名<input id="person" maxlength="24" value="徐吉德" required></label>
+          </div>
+          <p id="text-help" class="footnote">每列最多 6 個漢字或 12 個英數字。長文字會縮窄，細筆畫可先選 0.2 mm 噴嘴試印。</p>
+        </fieldset>
+        <fieldset><legend>列印設定</legend>
+          <div class="pair">
+            <label for="machine">機型<select id="machine"><option value="X2D">Bambu Lab X2D</option><option value="A1">Bambu Lab A1 + AMS Lite</option></select></label>
+            <label for="nozzle">噴嘴<select id="nozzle"><option>0.4 mm</option><option>0.2 mm</option></select></label>
+          </div>
+          <p id="profile-note" class="footnote"></p>
+          <ol class="swatches" id="filaments" aria-label="四色線材順序"></ol>
+        </fieldset>
+        <fieldset><legend>選配海浪桌座</legend>
+          <div class="stand-options">
+            <label class="stand-card"><input id="upper" type="checkbox"><img src="./assets/stand/upper.png" alt="上座單道立體浪組"><strong>上座</strong></label>
+            <label class="stand-card"><input id="lower" type="checkbox"><img src="./assets/stand/lower.png" alt="下座兩組高低海浪"><strong>下座</strong></label>
+          </div>
+          <label class="adapter" id="adapter-label" hidden><input id="adapter" type="checkbox" checked>加附 14.4 mm 機械軸轉接框</label>
+          <p class="footnote">桌座以 STL 附在下載包內，請另行切片。V51 原件曾以 X2D／0.4 mm／PLA 切片。</p>
+        </fieldset>
+        <button id="submit" class="primary" type="submit">下載地圖 3MF</button>
+        <p id="status" class="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <details id="changes" class="changes"><summary>版本記錄</summary><p><time datetime="2026-11-29">2026-11-29</time> · v1.0 · 新增即時換字、四組 PLA 列印設定與 V51 桌座選配。</p></details>
+  </main>
+  <footer class="wide">車城國小資訊老師 @ Google Gemini 協作設計</footer>
+</body>
+</html>
