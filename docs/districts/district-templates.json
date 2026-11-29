@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "coordinateOrder": [
     "longitude",
     "latitude"
@@ -242,6 +242,16 @@
         "blank": "10013230-blank.svg",
         "designed": "10013230-designed.svg",
         "school": "10013230-school.svg"
+      },
+      "standalone": {
+        "url": "strong-10013230.stl",
+        "sizeMm": [
+          60.71,
+          80.0,
+          4.0
+        ],
+        "triangles": 1136,
+        "holeDiameterMm": 3.6
       },
       "neighbors": [
         {
@@ -547,6 +557,16 @@
         "designed": "10013040-designed.svg",
         "school": "10013040-school.svg"
       },
+      "standalone": {
+        "url": "strong-10013040.stl",
+        "sizeMm": [
+          72.82,
+          80.0,
+          4.0
+        ],
+        "triangles": 1284,
+        "holeDiameterMm": 3.6
+      },
       "neighbors": [
         {
           "id": "10013230",
@@ -646,6 +666,16 @@
         "blank": "10013050018-blank.svg",
         "designed": "10013050018-designed.svg",
         "school": "10013050018-school.svg"
+      },
+      "standalone": {
+        "url": "strong-10013050018.stl",
+        "sizeMm": [
+          80.0,
+          47.76,
+          4.0
+        ],
+        "triangles": 700,
+        "holeDiameterMm": 3.6
       },
       "neighbors": [
         {
@@ -801,31 +831,65 @@
       ],
       "nominalGapMm": 0.4,
       "oneSidedInsetMm": 0.2,
-      "thicknessMm": 3,
+      "thicknessMm": 4,
       "pairSizeMm": [
-        100.04,
-        146.0
+        102.43,
+        146.79
       ],
       "downloads": [
         {
           "name": "車城鄉",
           "url": "fit-10013230.stl",
           "sizeMm": [
-            59.81,
-            78.44,
-            3.0
+            62.85,
+            82.84,
+            4.0
           ],
-          "triangles": 204
+          "triangles": 856,
+          "reinforcementSections": [
+            {
+              "beforeAfterMm": [
+                [
+                  2.58,
+                  6.0
+                ],
+                [
+                  3.23,
+                  6.0
+                ],
+                [
+                  2.96,
+                  6.0
+                ]
+              ]
+            },
+            {
+              "beforeAfterMm": [
+                [
+                  3.09,
+                  6.13
+                ],
+                [
+                  2.04,
+                  5.03
+                ],
+                [
+                  1.99,
+                  4.36
+                ]
+              ]
+            }
+          ]
         },
         {
           "name": "恆春鎮",
           "url": "fit-10013040.stl",
           "sizeMm": [
-            96.61,
-            98.27,
-            3.0
+            96.4,
+            98.19,
+            4.0
           ],
-          "triangles": 328
+          "triangles": 1104
         }
       ]
     },
@@ -839,31 +903,31 @@
       ],
       "nominalGapMm": 0.4,
       "oneSidedInsetMm": 0.2,
-      "thicknessMm": 3,
+      "thicknessMm": 4,
       "pairSizeMm": [
-        110.0,
-        42.4
+        108.89,
+        41.14
       ],
       "downloads": [
         {
           "name": "社皮村",
           "url": "fit-10013050018.stl",
           "sizeMm": [
-            30.0,
-            15.95,
-            3.0
+            29.79,
+            15.32,
+            4.0
           ],
-          "triangles": 52
+          "triangles": 180
         },
         {
           "name": "社口村",
           "url": "fit-10013050016.stl",
           "sizeMm": [
-            109.5,
-            34.29,
-            3.0
+            108.89,
+            34.19,
+            4.0
           ],
-          "triangles": 124
+          "triangles": 500
         }
       ]
     }
@@ -876,6 +940,7 @@
     ],
     "testNozzleMm": 0.4,
     "physicalTested": false,
+    "profileVersion": "v1.2",
     "status": "拼接測試底板為單色 STL。外觀版與學校版目前提供預覽。"
   }
 }

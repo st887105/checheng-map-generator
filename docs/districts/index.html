@@ -27,10 +27,12 @@
       <p class="muted">線材順序：1 黑、2 白、3 黃、4 綠。</p>
       <p id="neighbors" class="muted"></p>
       <a class="button secondary" id="save-preview" download hidden>下載版型預覽 SVG</a>
+      <p><a class="button" id="save-standalone" download hidden>下載單件補強底板 STL</a></p>
+      <p id="standalone-size" class="muted"></p>
       <p id="status" role="status">載入版型中…</p>
     </div>
     <figure class="map-panel">
-      <img id="map-preview" alt="" hidden width="504" height="460">
+      <img id="map-preview" alt="" hidden width="504" height="480">
       <figcaption id="preview-caption" aria-live="polite"></figcaption>
     </figure>
   </section>
@@ -42,7 +44,7 @@
       <select id="fit-set" disabled></select>
       <p id="fit-size" class="muted"></p>
       <div id="fit-downloads" class="downloads"></div>
-      <p class="muted">底板以 PLA 試印方向設計，預設厚度 3 mm，原尺寸匯入切片器。A1 和 X2D 可先用 0.4 mm 噴嘴試印。兩組使用各自的比例。</p>
+      <p class="muted">底板以 PLA 試印方向設計，預設厚度 4 mm，原尺寸匯入切片器。A1 和 X2D 可先用 0.4 mm 噴嘴試印。兩組使用各自的比例。</p>
     </div>
     <figure class="pair-figure">
       <img id="fit-preview" alt="" hidden>
@@ -50,12 +52,13 @@
     </figure>
   </section>
   <details><summary>列印與圖資說明</summary>
-    <p>拼接檔為單色 STL，採平底無吊耳設計。設計版與學校版提供 SVG 預覽，四色模型與新模板的 V51 桌座配合仍待建模驗證。</p>
-    <p>每款先沿行政輪廓取形。若尖端試印偏薄，後續只微調外側邊緣，讓兩側維持同一條共界。</p>
+    <p>單件補強底板與拼接檔皆為單色 STL。單件版附吊孔；拼接版採平底、外框無吊耳。設計版與學校版提供 SVG 預覽，四色模型與新模板的 V51 桌座配合仍待建模驗證。</p>
+    <p>輪廓的尖角做了圓化處理，車城兩段細長邊另外加寬。拼接底板沿共界保留兩側的原始對齊基準；加寬處朝外側延伸。已驗證網格，尚待實機試印。</p>
     <p><a href="./district-templates.json" download>下載版型設定 JSON</a>，可用於新增行政區、學校或拼接組合。</p>
     <p>行政界線來自內政部與內政部國土測繪中心，使用 pdmaptw 轉製與簡化資料。<a href="https://data.gov.tw/dataset/7441">鄉鎮界線</a> · <a href="https://data.gov.tw/dataset/7440">村里界線</a> · <a href="https://github.com/plotdb/pdmaptw">轉製來源</a></p>
   </details>
   <details id="changes" open><summary>版本記錄</summary>
+    <p><time datetime="2026-11-29">2026-11-29</time> · v1.2 · 車城細邊加寬、各款尖角圓化，拼接底板增厚至 4 mm，新增三款單件補強底板。</p>
     <p><time datetime="2026-11-29">2026-11-29</time> · v1.1 · 新增三行政區、三種版型、校址與共界預覽。調整車城及社皮刻字，加入兩組拼接底板 STL。</p>
   </details>
 </main>

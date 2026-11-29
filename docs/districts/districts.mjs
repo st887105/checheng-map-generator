@@ -54,6 +54,12 @@ function start(settings) {
     const save = byId('save-preview');
     save.href = previewFile;
     save.hidden = false;
+    const standalone = byId('save-standalone');
+    standalone.hidden = !area.standalone;
+    if (area.standalone) standalone.href = area.standalone.url;
+    byId('standalone-size').textContent = area.standalone
+      ? '單件底板 ' + area.standalone.sizeMm.join(' × ') + ' mm · 附吊孔'
+      : '';
   }
 
   function changeArea() {
