@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#173a3b">
   <title>車城國小｜地圖紀念品產生器</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
+  <link rel="stylesheet" href="./style.css?v=1.6">
+  <script type="module" src="./app.mjs?v=1.6"></script>
 </head>
 <body>
   <header class="header"><div class="wide"><span class="brand">車城國小</span><a href="#changes">版本記錄</a></div></header>
@@ -19,7 +19,7 @@
         <div class="drawing"><svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="-3 -94 47 96" role="img" aria-label="四色地圖正面預覽"></svg></div>
         <figure id="stand-preview" hidden>
           <img alt="">
-          <figcaption>V51 海浪桌座 · 零件模型預覽</figcaption>
+          <figcaption>V54 海浪桌座 · 零件模型預覽</figcaption>
         </figure>
         <p class="footnote">三組預設共用同一地圖輪廓。</p>
       </section>
@@ -41,18 +41,29 @@
           <ol class="swatches" id="filaments" aria-label="四色線材順序"></ol>
         </fieldset>
         <fieldset><legend>選配海浪桌座</legend>
+          <label for="stand-version">桌座版本<select id="stand-version"><option value="V54">V54 捲浪桌座（28 mm 按鍵）</option><option value="V51">V51 海浪桌座（可加附轉接框）</option></select></label>
           <div class="stand-options">
-            <label class="stand-card"><input id="upper" type="checkbox"><img src="./assets/stand/upper.png" alt="上座單道立體浪組"><strong>上座</strong></label>
-            <label class="stand-card"><input id="lower" type="checkbox"><img src="./assets/stand/lower.png" alt="下座兩組高低海浪"><strong>下座</strong></label>
+            <label class="stand-card"><input id="upper" type="checkbox"><img id="upper-image" src="./assets/stand/v54/upper.webp" alt="V54 上座的三道捲浪"><strong>上座</strong></label>
+            <label class="stand-card"><input id="lower" type="checkbox"><img id="lower-image" src="./assets/stand/v54/lower.webp" alt="V54 下座與四道摩擦凸條"><strong>下座</strong></label>
           </div>
           <label class="adapter" id="adapter-label" hidden><input id="adapter" type="checkbox" checked>加附 14.4 mm 機械軸轉接框</label>
-          <p class="footnote">桌座以 STL 附在下載包內，請另行切片。V51 原件曾以 X2D／0.4 mm／PLA 切片。</p>
+          <p id="stand-note" class="footnote">勾選零件後，桌座 STL 會隨地圖下載。桌座請另行切片。</p>
+          <p class="footnote"><a href="#wave-stand">查看 V54 組合預覽與桌座完整下載</a></p>
         </fieldset>
         <button id="submit" class="primary" type="submit">下載地圖 3MF</button>
         <p id="status" class="status" aria-live="polite"></p>
       </form>
     </div>
-    <details id="changes" class="changes"><summary>版本記錄</summary><p><time datetime="2026-11-29">2026-11-29</time> · v1.5 · 頁尾加註「車城國小資訊老師製作」。</p><p><time datetime="2026-11-29">2026-11-29</time> · v1.4 · 車城單件地圖參考校本圖重繪，恢復北段彎折與西南沿海曲線，細頸局部加寬。</p><p><time datetime="2026-11-29">2026-11-29</time> · v1.3 · 重畫車城地圖外輪廓，更新單件及拼接 STL。</p><p><time datetime="2026-11-29">2026-11-29</time> · v1.2 · 補強行政區細長邊並新增單件 STL。</p><p><time datetime="2026-11-29">2026-11-29</time> · v1.1 · 新增行政區版型、學校點位預覽與拼接底板。</p><p><time datetime="2026-11-29">2026-11-29</time> · v1.0 · 新增即時換字、四組 PLA 列印設定與 V51 桌座選配。</p></details>
+    <section id="wave-stand" class="wave-showcase" aria-labelledby="wave-title">
+      <div>
+        <h2 id="wave-title">V54 海浪桌座</h2>
+        <p>上座正面有三道高低錯落的捲浪。下座以四道摩擦凸條夾持外寬 28 mm 的黃色按鍵外殼。</p>
+        <a class="wave-download" href="./assets/stand/v54/Checheng_V54_Wave_Stand_X2D_04_PLA.zip" download>下載 V54 桌座完整 ZIP</a>
+        <p class="footnote">含上下座 STL、3MF 與組裝說明。3MF 為 X2D／0.4 mm 噴嘴／PLA，上座支撐已關閉。實機試印待確認。</p>
+      </div>
+      <a class="wave-preview" href="./assets/stand/v54/overview.webp"><img src="./assets/stand/v54/overview.webp" alt="V54 海浪桌座組合、上座正面及下座底面" width="1440" height="910" loading="lazy"></a>
+    </section>
+    <details id="changes" class="changes"><summary>版本記錄</summary><p><time datetime="2026-11-29">2026-11-29</time> · v1.6 · 新增 V54 海浪桌座預覽、完整下載及上座、下座選配。</p><p><time datetime="2026-11-29">2026-11-29</time> · v1.5 · 頁尾加註「車城國小資訊老師製作」。</p><p><time datetime="2026-11-29">2026-11-29</time> · v1.4 · 車城單件地圖參考校本圖重繪，恢復北段彎折與西南沿海曲線，細頸局部加寬。</p><p><time datetime="2026-11-29">2026-11-29</time> · v1.3 · 重畫車城地圖外輪廓，更新單件及拼接 STL。</p><p><time datetime="2026-11-29">2026-11-29</time> · v1.2 · 補強行政區細長邊並新增單件 STL。</p><p><time datetime="2026-11-29">2026-11-29</time> · v1.1 · 新增行政區版型、學校點位預覽與拼接底板。</p><p><time datetime="2026-11-29">2026-11-29</time> · v1.0 · 新增即時換字、四組 PLA 列印設定與 V51 桌座選配。</p></details>
   </main>
   <footer class="wide">車城國小資訊老師製作 · Google Gemini 協作設計</footer>
 </body>

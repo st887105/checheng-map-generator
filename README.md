@@ -5,6 +5,12 @@
 - [開啟地圖紀念品產生器](https://st887105.github.io/checheng-map-generator/)
 - 網站來源為 `main` 分支的 `docs/`。
 
+## 海浪桌座（v1.6）
+
+- 首頁可選 V54 的上座、下座或兩件，桌座 STL 會隨地圖一起下載。V51 與 14.4 mm 轉接框仍可在版本選單選用。
+- [V54 桌座完整下載與組合預覽](https://st887105.github.io/checheng-map-generator/#wave-stand) 包含上下座 STL、X2D／0.4 mm／PLA 的 3MF 與組裝說明。下座搭配外寬 28 mm 的黃色按鍵外殼，實機試印待確認。
+- 手機可向下滑至「V54 海浪桌座」單獨下載。若預覽未更新，重新整理首頁並確認 `docs/assets/stand/v54/` 的圖檔和列印檔已部署。
+
 ## 行政區地圖版型（v1.1）
 
 - [行政區版型與共界拼接](https://st887105.github.io/checheng-map-generator/districts/)。車城鄉、恆春鎮、社皮村各有空白版、設計版及學校版 SVG 預覽。
