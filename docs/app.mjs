@@ -7,25 +7,9 @@ const presetBox = byId('presets');
 const status = byId('status');
 const button = byId('submit');
 const map = byId('map');
-const standVersions = {
-  V54: {
-    imageRoot: 'v54/',
-    imageExtension: 'webp',
-    files: {upper: 'V54_Upper_No_Support.stl', lower: 'V54_Lower_Front_Waves_28mm.stl'},
-    note: 'V54 下座搭配外寬 28 mm 的黃色按鍵。勾選的桌座 STL 隨地圖下載，請另行切片。',
-  },
-  V51: {
-    imageRoot: '',
-    imageExtension: 'png',
-    files: {upper: 'Map_Cap_V51_A.stl', lower: 'Pedestal_V51.stl', adapter: 'MX_Adapter_V51_24p4_to_14p4.stl'},
-    note: 'V51 桌座 STL 隨地圖下載，請另行切片。選擇下座時可加附 14.4 mm 機械軸轉接框。',
-  },
-};
-const standVersion = () => byId('stand-version').value;
-const standImage = (version, part) => {
-  const {imageRoot, imageExtension} = standVersions[version];
-  return './assets/stand/' + imageRoot + part + '.' + imageExtension;
-};
+const standRoot = 'stand/v54/';
+const standFiles = {upper: 'V54_Upper_No_Support.stl', lower: 'V54_Lower_Front_Waves_28mm.stl'};
+const standPreviewLabels = {assembled: '組合', upper: '上座', lower: '下座'};
 let revision = 0;
 let previewTimer;
 let working = false;
@@ -42,23 +26,13 @@ function updateSettings() {
   byId('profile-note').textContent = 'PLA 預設 · 層高 ' + PROFILES[profile()] + ' mm';
   const upper = picked('upper');
   const lower = picked('lower');
-  const version = standVersion();
+  const part = upper === lower ? 'assembled' : upper ? 'upper' : 'lower';
   const stand = byId('stand-preview');
-  byId('adapter-label').hidden = !lower || !standVersions[version].files.adapter;
-  byId('stand-note').textContent = standVersions[version].note;
-  for (const part of ['upper', 'lower']) {
-    const thumbnail = byId(part + '-image');
-    thumbnail.src = standImage(version, part);
-    thumbnail.alt = version + (part === 'upper' ? ' 海浪上座' : ' 海浪下座');
-  }
-  stand.hidden = !upper && !lower;
-  if (!stand.hidden) {
-    const part = upper && lower ? 'assembled' : upper ? 'upper' : 'lower';
-    const image = stand.querySelector('img');
-    image.src = standImage(version, part);
-    image.alt = version + (upper && lower ? ' 海浪上下座組合' : upper ? ' 海浪上座' : ' 海浪下座');
-    stand.querySelector('figcaption').textContent = version + ' 海浪桌座 · 零件模型預覽';
-  }
+  const image = stand.querySelector('img');
+  const description = standPreviewLabels[part];
+  image.src = './assets/' + standRoot + part + '.webp';
+  image.alt = 'V54 海浪桌座' + description;
+  stand.querySelector('figcaption').textContent = 'V54 海浪桌座 · ' + description + '預覽';
   button.textContent = upper || lower ? '下載地圖與桌座 ZIP' : '下載地圖 3MF';
 }
 function paint(layout) {
@@ -116,7 +90,7 @@ byId('filaments').replaceChildren(...COLORS.map(({name, hex}, index) => {
   return item;
 }));
 for (const field of fields) { field.addEventListener('input', () => queuePreview()); field.setAttribute('aria-describedby','text-help'); }
-for (const id of ['machine','nozzle','stand-version','upper','lower','adapter']) byId(id).addEventListener('change', updateSettings);
+for (const id of ['machine','nozzle','upper','lower']) byId(id).addEventListener('change', updateSettings);
 byId('builder').addEventListener('submit', async event => {
   event.preventDefault();
   working = true;
@@ -124,8 +98,7 @@ byId('builder').addEventListener('submit', async event => {
   clearTimeout(previewTimer);
   const token = ++revision;
   const selectedProfile = profile();
-  const {files: standFiles, imageRoot: standRoot} = standVersions[standVersion()];
-  const extras = Object.keys(standFiles).filter(id => id === 'adapter' ? picked('lower') && picked(id) : picked(id));
+  const extras = Object.keys(standFiles).filter(picked);
   message('正在產生列印檔…', true);
   try {
     const layout = await makeLayout(currentText());
@@ -134,7 +107,7 @@ byId('builder').addEventListener('submit', async event => {
     const name = layout.values.join('_') + '_' + selectedProfile + '_PLA';
     const parts = await Promise.all(extras.map(async key => {
       const file = standFiles[key];
-      return [file, await (await getAsset('stand/' + standRoot + file)).blob()];
+      return [file, await (await getAsset(standRoot + file)).blob()];
     }));
     const artifact = parts.length ? await zipFiles(Object.fromEntries([[name + '.3mf', project], ...parts])) : project;
     const link = document.createElement('a');
