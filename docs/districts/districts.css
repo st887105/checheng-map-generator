@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light;
+  background: #f5f1e6;
+  color: #193835;
+  font: 16px/1.6 "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+.container { width: min(1100px, calc(100% - 32px)); margin: auto; }
+header { background: #173a3b; padding: 15px 0; }
+nav { display: flex; justify-content: space-between; gap: 12px; }
+nav a { color: #fffdf7; }
+h1 { font-size: clamp(2rem, 5.5vw, 3.25rem); margin: 24px 0 0; line-height: 1.2; }
+h2 { font-size: 1.5rem; margin: 0 0 6px; }
+p { margin: 0 0 12px; }
+.intro { color: #415e56; margin: 9px 0 22px; }
+.workspace, .pair { display: grid; gap: 18px; grid-template-columns: minmax(290px, 1fr) minmax(340px, 1.55fr); margin-bottom: 20px; }
+.pair, .settings, .map-panel, details { border: 1px solid #cfcbb9; border-radius: 16px; background: #fffcf4; padding: 18px; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: 12px; }
+figcaption { color: #415e56; margin-top: 8px; font-size: .92rem; }
+label, legend { display: block; font-weight: 750; }
+select { width: 100%; margin: 4px 0 12px; padding: 9px; border: 1px solid #7c9a8e; border-radius: 8px; background: white; color: inherit; font: inherit; }
+fieldset { border: 0; padding: 0; margin: 0 0 15px; }
+.choices, .downloads { display: flex; gap: 8px; flex-wrap: wrap; }
+button, .button { cursor: pointer; text-decoration: none; border: 1px solid #416752; border-radius: 8px; background: #fffaf0; color: #193835; padding: 7px 10px; display: inline-block; font: inherit; }
+button[aria-pressed="true"], .button:not(.secondary) { background: #235449; color: white; }
+button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid #c05e10; outline-offset: 2px; }
+.muted { color: #415e56; font-size: .92rem; }
+#status { margin: 8px 0 0; }
+.pair-figure { align-self: center; }
+.downloads { margin: 6px 0 12px; }
+details { margin: 0 0 12px; }
+summary { cursor: pointer; font-weight: 750; }
+details p { margin: 9px 0 0; }
+footer { color: #415e56; text-align: right; padding: 10px 0 24px; font-size: .84rem; }
+@media (max-width: 720px) {
+  .workspace, .pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .pair, .settings, .map-panel, details { padding: 13px; }
+}

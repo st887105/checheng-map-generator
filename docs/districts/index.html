@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173a3b">
+<title>車城國小｜行政區地圖版型</title>
+<link rel="stylesheet" href="./districts.css">
+<script type="module" src="./districts.mjs"></script>
+</head>
+<body>
+<header><nav class="container"><a href="../">← 地圖紀念品產生器</a><a href="#changes">版本記錄</a></nav></header>
+<main class="container">
+  <h1>行政區地圖版型</h1>
+  <p class="intro">選擇行政區和版型，查看刻字、學校位置或相鄰共界。<a href="./template-comparison.svg">查看九款總覽</a></p>
+  <section class="workspace" aria-label="版型選擇和預覽">
+    <div class="settings">
+      <label for="region">行政區域</label>
+      <select id="region" disabled></select>
+      <fieldset><legend>版型</legend><div class="choices" id="variants"></div></fieldset>
+      <div id="school-panel" hidden>
+        <label for="school">學校</label>
+        <select id="school"></select>
+        <p class="muted" id="school-location"></p>
+      </div>
+      <p id="description" class="muted"></p>
+      <p class="muted">線材順序：1 黑、2 白、3 黃、4 綠。</p>
+      <p id="neighbors" class="muted"></p>
+      <a class="button secondary" id="save-preview" download hidden>下載版型預覽 SVG</a>
+      <p id="status" role="status">載入版型中…</p>
+    </div>
+    <figure class="map-panel">
+      <img id="map-preview" alt="" hidden width="504" height="460">
+      <figcaption id="preview-caption" aria-live="polite"></figcaption>
+    </figure>
+  </section>
+  <section class="pair" aria-labelledby="fit-title">
+    <div>
+      <h2 id="fit-title">共界拼接</h2>
+      <p>同組依同一比例與方位製作。拼接底板採向內收邊，每件內縮 0.20 mm，共界預留 0.40 mm 名義間隙。</p>
+      <label for="fit-set">拼接組合</label>
+      <select id="fit-set" disabled></select>
+      <p id="fit-size" class="muted"></p>
+      <div id="fit-downloads" class="downloads"></div>
+      <p class="muted">底板以 PLA 試印方向設計，預設厚度 3 mm，原尺寸匯入切片器。A1 和 X2D 可先用 0.4 mm 噴嘴試印。兩組使用各自的比例。</p>
+    </div>
+    <figure class="pair-figure">
+      <img id="fit-preview" alt="" hidden>
+      <figcaption>顏色用來區分左右或上下零件。</figcaption>
+    </figure>
+  </section>
+  <details><summary>列印與圖資說明</summary>
+    <p>拼接檔為單色 STL，採平底無吊耳設計。設計版與學校版提供 SVG 預覽，四色模型與新模板的 V51 桌座配合仍待建模驗證。</p>
+    <p>每款先沿行政輪廓取形。若尖端試印偏薄，後續只微調外側邊緣，讓兩側維持同一條共界。</p>
+    <p><a href="./district-templates.json" download>下載版型設定 JSON</a>，可用於新增行政區、學校或拼接組合。</p>
+    <p>行政界線來自內政部與內政部國土測繪中心，使用 pdmaptw 轉製與簡化資料。<a href="https://data.gov.tw/dataset/7441">鄉鎮界線</a> · <a href="https://data.gov.tw/dataset/7440">村里界線</a> · <a href="https://github.com/plotdb/pdmaptw">轉製來源</a></p>
+  </details>
+  <details id="changes" open><summary>版本記錄</summary>
+    <p><time datetime="2026-11-29">2026-11-29</time> · v1.1 · 新增三行政區、三種版型、校址與共界預覽。調整車城及社皮刻字，加入兩組拼接底板 STL。</p>
+  </details>
+</main>
+<footer class="container">車城國小資訊老師 @ Google Gemini 協作設計</footer>
+</body>
+</html>
