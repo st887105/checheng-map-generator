@@ -5,11 +5,12 @@
 - [開啟地圖紀念品產生器](https://st887105.github.io/checheng-map-generator/)
 - 網站來源為 `main` 分支的 `docs/`。
 
-## 海浪桌座（v1.7）
+## 海浪桌座（v1.8）
 
-- 首頁的「V54 海浪桌座（選配）」整合組合預覽、上座與下座選配，以及單獨下載。勾選的 V54 零件會以 STL 隨地圖下載。
-- [V54 桌座完整下載與組合預覽](https://st887105.github.io/checheng-map-generator/#wave-stand) 包含上下座 STL、X2D／0.4 mm／PLA 的 3MF 與組裝說明。下座搭配外寬 28 mm 的黃色按鍵外殼，實機試印待確認。
-- 手機可在地圖表單內直接操作。若預覽未更新，重新整理首頁並確認 `docs/assets/stand/v54/` 的圖檔和列印檔已部署。
+- 首頁「V61 海浪桌座（選配）」可將 V61 單色上座與 V58 單色下座 STL 隨地圖下載。
+- [V61 單色上下座與 V58 四色下座](https://st887105.github.io/checheng-map-generator/#wave-stand) 提供兩種下載。單色套件含上下座 STL、X2D／0.4 mm 的 PLA 3MF，另有 A1／0.2 mm 的單色下座 3MF。四色下座為 A1／0.2 mm／PLA，槽位 1 黑、2 白、3 黃、4 藍。
+- V61 連結盤外框比中央十字軸套高 3.00 mm，V58 下座搭配外寬 28 mm 的黃色按鍵外殼。實機組裝待確認。
+- 手機可在地圖表單內操作。若未看到新版，重新整理並確認 `docs/assets/stand/v61/` 已部署。
 
 ## 行政區地圖版型（v1.1）
 

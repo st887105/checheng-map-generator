@@ -7,8 +7,8 @@ const presetBox = byId('presets');
 const status = byId('status');
 const button = byId('submit');
 const map = byId('map');
-const standRoot = 'stand/v54/';
-const standFiles = {upper: 'V54_Upper_No_Support.stl', lower: 'V54_Lower_Front_Waves_28mm.stl'};
+const standRoot = 'stand/v61/';
+const standFiles = {upper: 'V61_Full_Upper_Monochrome.stl', lower: 'V58_Lower_Monochrome.stl'};
 const standPreviewLabels = {assembled: '組合', upper: '上座', lower: '下座'};
 let revision = 0;
 let previewTimer;
@@ -31,8 +31,8 @@ function updateSettings() {
   const image = stand.querySelector('img');
   const description = standPreviewLabels[part];
   image.src = './assets/' + standRoot + part + '.webp';
-  image.alt = 'V54 海浪桌座' + description;
-  stand.querySelector('figcaption').textContent = 'V54 海浪桌座 · ' + description + '預覽';
+  image.alt = 'V61 海浪桌座' + description;
+  stand.querySelector('figcaption').textContent = 'V61 海浪桌座 · ' + description + '預覽';
   button.textContent = upper || lower ? '下載地圖與桌座 ZIP' : '下載地圖 3MF';
 }
 function paint(layout) {
