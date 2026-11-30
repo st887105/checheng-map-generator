@@ -5,10 +5,10 @@
 - [開啟地圖紀念品產生器](https://st887105.github.io/checheng-map-generator/)
 - 網站來源為 `main` 分支的 `docs/`。
 
-## 海浪桌座（v1.8）
+## 海浪桌座（v1.9）
 
 - 首頁「V61 海浪桌座（選配）」可將 V61 單色上座與 V58 單色下座 STL 隨地圖下載。
-- [V61 單色上下座與 V58 四色下座](https://st887105.github.io/checheng-map-generator/#wave-stand) 提供兩種下載。單色套件含上下座 STL、X2D／0.4 mm 的 PLA 3MF，另有 A1／0.2 mm 的單色下座 3MF。四色下座為 A1／0.2 mm／PLA，槽位 1 黑、2 白、3 黃、4 藍。
+- [V61 單色上下座與 V58 四色下座](https://st887105.github.io/checheng-map-generator/#wave-stand) 提供兩種下載。單色套件含上下座 STL、X2D／0.4 mm 的 PLA 3MF，另有 A1／0.2 mm 的單色下座 3MF。四色下座改用省換料版，為 A1／0.2 mm／PLA，0.14 mm 層高。槽位 1 黑、2 白、3 黃、4 藍。Bambu Studio 切片預估 4 小時 23 分，色料切換 3 次。
 - V61 連結盤外框比中央十字軸套高 3.00 mm，V58 下座搭配外寬 28 mm 的黃色按鍵外殼。實機組裝待確認。
 - 手機可在地圖表單內操作。若未看到新版，重新整理並確認 `docs/assets/stand/v61/` 已部署。
 
